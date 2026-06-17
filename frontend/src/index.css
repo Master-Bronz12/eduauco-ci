@@ -1,0 +1,61 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap');
+
+@layer base {
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background-color: #F5F7FB; color: #1A1F36; }
+}
+
+@layer components {
+  /* Animations */
+  @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+  
+  .animate-slide-in { animation: slideIn 0.2s ease-out; }
+  .animate-fade-in { animation: fadeIn 0.2s ease-out; }
+  
+  /* Sidebar */
+  .sidebar-link { @apply flex items-center justify-between w-full px-3 py-2.5 rounded-lg transition-all duration-200; }
+  .sidebar-link-active { @apply bg-[#0F5DFF] text-white shadow-lg; }
+  .sidebar-link-inactive { @apply text-white/70 hover:bg-white/10 hover:text-white hover:translate-x-0.5; }
+  
+  /* Rotation chevron */
+  .chevron { transition: transform 0.2s ease; }
+  .chevron.open { transform: rotate(180deg); }
+  
+  /* Sous-menu */
+  .submenu-item { @apply flex items-center space-x-3 px-3 py-2 rounded-lg text-white/60 hover:bg-white/10 hover:text-white transition-all duration-200 text-sm; }
+  .submenu-indent { @apply ml-9 mt-1 space-y-1 animate-fade-in; }
+  
+  /* Cartes KPI */
+  .kpi-card { @apply bg-white rounded-2xl shadow-sm p-5 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 cursor-pointer; }
+  .kpi-icon-circle { @apply w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200; }
+  
+  /* Boutons */
+  .btn-outline { @apply px-3 py-1.5 border border-gray-300 text-gray-600 text-xs rounded-lg hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 flex items-center gap-1.5 font-medium; }
+  .btn-outline-green { @apply px-3 py-1.5 border border-green-500 text-green-600 text-xs rounded-lg hover:bg-green-50 transition-all duration-200 flex items-center gap-1.5 font-medium; }
+  .btn-outline-red { @apply px-3 py-1.5 border border-red-500 text-red-600 text-xs rounded-lg hover:bg-red-50 transition-all duration-200 flex items-center gap-1.5 font-medium; }
+  .btn-outline-orange { @apply px-3 py-1.5 border border-orange-500 text-orange-600 text-xs rounded-lg hover:bg-orange-50 transition-all duration-200 flex items-center gap-1.5 font-medium; }
+  
+  /* Badges */
+  .badge-pending { @apply px-2.5 py-1 bg-orange-50 text-orange-600 text-xs rounded-full font-medium; }
+  
+  /* Exception card */
+  .exception-card { @apply border border-gray-100 rounded-xl p-4 hover:shadow-md transition-all duration-200 hover:border-gray-200; }
+  
+  /* Timeline */
+  .timeline-dot { @apply w-2 h-2 rounded-full; }
+  
+  /* Shortcuts */
+  .shortcut-card { @apply rounded-xl p-5 text-white shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer hover:-translate-y-1 flex flex-col items-center text-center; }
+}
+
+@layer utilities {
+  .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; }
+  .col-span-8 { grid-column: span 8 / span 8; }
+  .col-span-4 { grid-column: span 4 / span 4; }
+}
